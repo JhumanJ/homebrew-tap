@@ -1,0 +1,25 @@
+name: Test formulae
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tailpreview:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check formula style
+        run: brew style Formula/tailpreview.rb
+      - name: Install formula
+        run: brew install --formula --ignore-dependencies ./Formula/tailpreview.rb
+      - name: Verify installed command
+        run: |
+          command -v tailpreview
+          tailpreview version
+          brew test tailpreview
