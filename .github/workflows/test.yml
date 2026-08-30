@@ -16,10 +16,14 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check formula style
         run: brew style Formula/tailpreview.rb
+      - name: Create isolated test tap
+        run: |
+          brew tap-new tailpreview/ci
+          cp Formula/tailpreview.rb "$(brew --repo tailpreview/ci)/Formula/tailpreview.rb"
       - name: Install formula
-        run: brew install --formula --ignore-dependencies ./Formula/tailpreview.rb
+        run: brew install --formula --ignore-dependencies tailpreview/ci/tailpreview
       - name: Verify installed command
         run: |
           command -v tailpreview
           tailpreview version
-          brew test tailpreview
+          brew test tailpreview/ci/tailpreview
