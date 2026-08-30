@@ -21,7 +21,7 @@ jobs:
           brew tap-new tailpreview/ci
           cp Formula/tailpreview.rb "$(brew --repo tailpreview/ci)/Formula/tailpreview.rb"
       - name: Install formula
-        run: brew install --formula --ignore-dependencies tailpreview/ci/tailpreview
+        run: brew install --formula tailpreview/ci/tailpreview
       - name: Verify installed command
         run: |
           command -v tailpreview
