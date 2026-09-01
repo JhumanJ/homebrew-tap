@@ -5,7 +5,7 @@
 class Tailpreview < Formula
   desc "Private HTTPS previews for localhost services over Tailscale Serve"
   homepage "https://github.com/JhumanJ/tailpreview"
-  version "0.1.1"
+  version "0.2.0"
   license "MIT"
 
   depends_on "caddy"
@@ -13,20 +13,20 @@ class Tailpreview < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/JhumanJ/tailpreview/releases/download/v#{version}/tailpreview_#{version}_darwin_arm64.tar.gz"
-      sha256 "6ded35422fed0c9bfc8a497572339d42e9b137861ffac0beaf40f3e76c74a98e"
+      sha256 "d610988681b509784229438ffa9557a0a29b5c3a64eee95775a74ff30d21a9cc"
     else
       url "https://github.com/JhumanJ/tailpreview/releases/download/v#{version}/tailpreview_#{version}_darwin_amd64.tar.gz"
-      sha256 "e6d8f3d234bd54c27657f6efef21e71fd702528a41585cc1cb5086f0a5ef4587"
+      sha256 "016ebce488799ad40e5721b4a86e1c581aa012eee6f89ac25369b2fd1643d879"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/JhumanJ/tailpreview/releases/download/v#{version}/tailpreview_#{version}_linux_arm64.tar.gz"
-      sha256 "2aaa0f48e7cb53122951b8272eaaa83a0931e2fc5b6c3d611b0124e2c311a0b1"
+      sha256 "e1a6a2a8490b96f46440445d036350a6d1e3a37d49807e2c4caa169710754ed7"
     else
       url "https://github.com/JhumanJ/tailpreview/releases/download/v#{version}/tailpreview_#{version}_linux_amd64.tar.gz"
-      sha256 "788b172ab0f7e7cc7047be58fcd290999c869178e6881e53faa8edc2e07efd01"
+      sha256 "f6e3bc3354355cbf639792803091e1a777fee3219c3fbc06f201a939146098aa"
     end
   end
 
